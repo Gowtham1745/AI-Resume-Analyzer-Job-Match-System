@@ -1,207 +1,166 @@
-# AI Resume Analyzer & Job Match System
+# Resume Analyzer & Job Match System
 
-A modern, AI-powered resume analysis platform that helps job seekers optimize their resumes for ATS systems and find matching job opportunities instantly.
+A full-stack resume analysis prototype built with React, TypeScript, and FastAPI. Upload a PDF or Word resume to extract selected details, review rule-based section scores and keyword suggestions, and compare detected skills against a small sample job dataset.
 
-## 🌟 Features
+> **Project status:** Prototype. The current analysis engine uses predefined rules and keyword lists; it does not call an AI model or an external job-search service. Job listings are sample data, and some resume extraction and matching logic still needs improvement. Scores should be treated as guidance for experimentation, not as a real ATS prediction.
 
-### Resume Analysis
-- **ATS Compatibility Scoring** - Check if your resume passes Applicant Tracking Systems
-- **Keyword Optimization** - Identify missing keywords for your target roles
-- **Section-by-Section Analysis** - Detailed scoring for contact info, summary, experience, education, skills, projects, and certifications
-- **Actionable Suggestions** - Prioritized recommendations with examples
-- **Instant Results** - Complete analysis in under 60 seconds
+## Features
 
-### Smart Job Matching
-- **Intelligent Matching** - AI matches your skills and experience to relevant jobs
-- **Match Scoring** - See exactly how well you match each position (0-100%)
-- **Skill Gap Analysis** - Identify missing skills for each job
-- **Detailed Job Info** - Salary ranges, locations, job types, and direct apply links
-- **Filter & Sort** - Filter by job type, location, match score, and more
+- Upload PDF, DOC, and DOCX resumes (10 MB limit enforced by the API).
+- Extract selected contact details, skills, education, projects, certifications, and summary text.
+- Calculate section-based resume scores and an overall score using fixed rules.
+- Identify keywords from predefined technical, soft-skill, and domain lists.
+- Compare extracted skills with a built-in sample job list and show matched/missing skills.
+- View analysis and job-match results through a responsive React interface.
+- FastAPI health endpoint and API routes for analysis retrieval.
 
-### Professional Features
-- **PDF/DOCX Support** - Upload resumes in common formats
-- **Downloadable Reports** - Export detailed analysis as Markdown
-- **Privacy First** - Your data is processed securely, never stored permanently
-- **Responsive Design** - Works perfectly on desktop, tablet, and mobile
-- **Dark/Light Mode** - Comfortable viewing in any environment
+## How it works
 
-## 🛠 Tech Stack
+1. The React frontend sends the uploaded file to the FastAPI backend.
+2. The backend extracts text from the document using PyPDF2 or python-docx.
+3. Rule-based functions identify selected resume fields and calculate section scores.
+4. A keyword list is checked against the extracted resume text.
+5. The job matcher compares extracted skills with sample job requirements.
+6. The frontend displays the returned analysis and matching information.
 
-### Frontend
-- **React 19** + **TypeScript** - Modern, type-safe UI development
-- **Vite** - Lightning-fast build tool and dev server
-- **Tailwind CSS** - Utility-first styling with custom design system
-- **React Router v7** - Client-side routing
-- **Lucide React** - Beautiful, consistent icons
-- **Framer Motion** - Smooth animations and transitions
-- **React Dropzone** - Drag-and-drop file uploads
-- **Axios** - HTTP client for API communication
+The current implementation is intentionally a baseline. Resume experience extraction is not implemented yet, and job matching needs further validation. The score is a custom completeness heuristic—not a verified ATS score.
 
-### Backend
-- **FastAPI** - High-performance Python API framework
-- **PyPDF2** - PDF text extraction
-- **python-docx** - DOCX text extraction
-- **Pydantic** - Data validation and serialization
-- **Uvicorn** - ASGI server for production deployment
+## Tech stack
 
-## 🚀 Quick Start
+**Frontend**
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React, Framer Motion, and React Dropzone
 
-### Prerequisites
-- Node.js 18+
+**Backend**
 - Python 3.11+
-- npm or yarn
+- FastAPI and Uvicorn
+- PyPDF2 and python-docx
+- Pydantic
 
-### Frontend Setup
-```bash
-# Navigate to project root
-cd ai-resume-analyzer
+## Project structure
 
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-```
-Frontend runs at `http://localhost:5173`
-
-### Backend Setup
-```bash
-# Navigate to backend
-cd backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Start API server
-uvicorn main:app --reload
-```
-Backend runs at `http://localhost:8000`
-
-### Full Stack with Docker
-```bash
-# From project root
-docker-compose up --build
-```
-
-## 📁 Project Structure
-
-```
-ai-resume-analyzer/
-├── frontend/                 # React + TypeScript frontend
-│   ├── src/
-│   │   ├── components/       # Reusable UI components
-│   │   │   ├── ui/           # Base components (Button, Card, Input, etc.)
-│   │   │   └── layout/       # Layout components (Navbar, Footer)
-│   │   ├── pages/            # Page components
-│   │   │   ├── LandingPage.tsx
-│   │   │   ├── AnalyzerPage.tsx
-│   │   │   ├── ResultsPage.tsx
-│   │   │   ├── JobMatchesPage.tsx
-│   │   │   └── AboutPage.tsx
-│   │   ├── hooks/            # Custom React hooks
-│   │   ├── lib/              # Utilities and API client
-│   │   ├── App.tsx           # Main app with routing
-│   │   └── main.tsx          # Entry point
-│   ├── package.json
-│   ├── vite.config.ts
-│   ├── tailwind.config.js
-│   └── tsconfig.json
-│
-├── backend/                   # FastAPI backend
-│   ├── main.py               # FastAPI app and routes
-│   ├── analyzer.py           # Resume analysis logic
-│   ├── resume_parser.py      # PDF/DOCX parsing
-│   ├── job_matcher.py        # Job matching algorithm
+```text
+AI-Resume-Analyzer-Job-Match-System/
+├── backend/
+│   ├── main.py             # FastAPI application and API routes
+│   ├── resume_parser.py    # PDF/DOCX text extraction and field parsing
+│   ├── analyzer.py         # Rule-based scoring and keyword analysis
+│   ├── job_matcher.py      # Matching against sample job data
 │   ├── requirements.txt
 │   └── Dockerfile
-│
-├── docker-compose.yml        # Multi-container orchestration
-├── .env.example              # Environment variables template
-├── .gitignore
+├── frontend/
+│   ├── Dockerfile
+│   └── nginx.conf
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── lib/                # API client, types, and utilities
+│   ├── pages/
+│   ├── App.tsx
+│   └── main.tsx
+├── .env.example
+├── docker-compose.yml
+├── render.yaml
+├── package.json
 └── README.md
 ```
 
-## 🎯 Usage
+## Run locally
 
-1. **Visit the landing page** - Learn about features and get started
-2. **Upload your resume** - Drag & drop PDF, DOC, or DOCX (max 10MB)
-3. **Get instant analysis** - View overall score, section breakdown, and keyword analysis
-4. **Review suggestions** - Prioritized actionable improvements with examples
-5. **Explore job matches** - See personalized job recommendations with match scores
-6. **Download report** - Export detailed analysis for offline review
+You need Node.js (the Render configuration uses Node 22) and Python 3.11 or later.
 
-## 🔧 Configuration
+### 1. Start the backend
 
-### Environment Variables
-Copy `.env.example` to `.env` and configure:
+From the repository root:
 
-```env
-# Frontend
-VITE_API_URL=http://localhost:8000
-
-# Backend (for production AI features)
-OPENAI_API_KEY=your-openai-api-key
-DATABASE_URL=postgresql://user:pass@localhost:5432/resume_analyzer
-SECRET_KEY=your-secret-key
+**Windows PowerShell**
+```powershell
+py -3.11 -m venv backend\venv
+.\backend\venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-### Customizing Job Database
-Edit `backend/main.py` to add your own job listings to `SAMPLE_JOBS` or connect to a job API.
-
-### Adding New Analysis Sections
-1. Add scoring logic in `backend/analyzer.py`
-2. Update types in `frontend/src/lib/types.ts`
-3. Display results in `frontend/src/pages/ResultsPage.tsx`
-
-## 🚀 Deployment
-
-### Vercel (Frontend) + Render/Railway (Backend)
-
-**Frontend (Vercel):**
-1. Connect GitHub repo to Vercel
-2. Set build command: `npm run build`
-3. Set output directory: `dist`
-4. Add environment variable: `VITE_API_URL=https://your-backend-url.com`
-
-**Backend (Render):**
-1. Create new Web Service
-2. Connect GitHub repo
-3. Set build command: `pip install -r backend/requirements.txt`
-4. Set start command: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variables
-
-### Docker Deployment
+**macOS / Linux**
 ```bash
-# Production build
-docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+python3.11 -m venv backend/venv
+source backend/venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-## 🤝 Contributing
+The API is available at `http://localhost:8000`. Interactive API documentation is at `http://localhost:8000/docs`.
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
+### 2. Start the frontend
 
-## 📝 License
+Open a second terminal in the repository root:
 
-MIT License - feel free to use this project for learning or commercial purposes.
+```bash
+npm install
+npm run dev
+```
 
-## 👥 Team
+Vite starts the frontend at `http://localhost:5173`. The frontend API base URL is read from `VITE_API_URL`; for local development, set it to `http://localhost:8000/api` in a root `.env` file if needed.
 
-### Keerthana - Project Creator & Lead Developer
-- **Role**: Core AI analysis engine, resume parsing & NLP pipeline, job matching algorithms, frontend architecture & UI/UX, project planning & design
-- **Email**: keerselva595@gmail.com
+## API endpoints
 
-### Gowtham - Deployment & Infrastructure Engineer
-- **Role**: CI/CD pipeline setup, cloud infrastructure (AWS/Vercel), database optimization, monitoring & logging, security & compliance
-- **Email**: gowthamgo1745@gmail.com
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API status and version |
+| GET | `/health` | Health check |
+| POST | `/api/analyze` | Upload and analyze a resume |
+| GET | `/api/analysis/{analysis_id}` | Retrieve an analysis |
+| GET | `/api/analysis/{analysis_id}/jobs` | Retrieve job matches |
+
+For `POST /api/analyze`, send a multipart form field named `resume`. Accepted file types are PDF, DOC, and DOCX.
+
+## Configuration
+
+Copy `.env.example` to `.env` and configure values as required:
+
+| Variable | Purpose |
+|---|---|
+| `VITE_API_URL` | Frontend API base URL, e.g. `http://localhost:8000/api` |
+| `ALLOWED_ORIGINS` | Comma-separated frontend origins allowed by backend CORS |
+| `OPENAI_API_KEY` | Reserved configuration; the current analyzer does not use it |
+| `DATABASE_URL` | Reserved for a future persistent database; current analyses are held in memory |
+| `SECRET_KEY` | Reserved for future authentication/security features |
+
+Do not commit real API keys, passwords, or secret values.
+
+## Current limitations
+
+- Resume analysis is rule-based; no LLM or OpenAI API call is implemented.
+- The overall score is a custom heuristic and does not reproduce any specific ATS vendor.
+- Work-experience extraction is currently incomplete.
+- Job data is a small hard-coded sample list, not live vacancies.
+- Job matching is a prototype and needs fixes and test coverage before its scores can be relied on.
+- Analysis records are stored in process memory and are lost when the backend restarts.
+- Database, authentication, Redis, and production-grade privacy features are not implemented.
+- The configured Docker Compose setup should be reviewed before use; the frontend build files currently live at the repository root rather than inside the `frontend/` directory.
+
+## Deployment
+
+A Render blueprint is provided in `render.yaml` for a static frontend and a Python API service. Review the environment variables and service URLs in that file before deploying. The backend must allow the deployed frontend origin through `ALLOWED_ORIGINS`.
+
+Deployment configuration is included in the repository, but a successful production deployment is not implied.
+
+## Contributing
+
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-change`.
+3. Make and test your changes.
+4. Commit and push your branch.
+5. Open a pull request with a clear description.
+
+## License
+
+This project is licensed under the MIT License. See the repository for the license file.
 
 ---
 
-Built with ❤️ for job seekers everywhere. Good luck with your job search!
+Built as a learning project for exploring resume parsing, rule-based analysis, and job matching.
